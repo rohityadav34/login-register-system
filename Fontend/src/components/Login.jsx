@@ -24,7 +24,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/auth/v1/login", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}auth/v1/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

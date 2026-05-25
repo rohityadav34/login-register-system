@@ -18,6 +18,7 @@ const Singup = () => {
     }
   }, [navigate]);
 
+
   const handleSignup = async (e) => {
     e.preventDefault();
     setError("");
@@ -25,7 +26,7 @@ const Singup = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/auth/v1/register", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}auth/v1/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
