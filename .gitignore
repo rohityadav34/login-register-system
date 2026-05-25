@@ -1,0 +1,7 @@
+Backend/node_modules
+Fontend/node_modules 
+
+.env
+
+Backend/.env
+Fontend/.env 
