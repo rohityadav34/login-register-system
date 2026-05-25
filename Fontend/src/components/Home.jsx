@@ -19,7 +19,9 @@ const Home = () => {
   const handleLogout = async () => {
     try {
       // Clear cookie on backend
-      await fetch(`${import.meta.env.VITE_API_URL}auth/v1/logout`, {
+      const apiUrl = import.meta.env.VITE_API_URL || "";
+      const baseApiUrl = apiUrl.endsWith("/") ? apiUrl : `${apiUrl}/`;
+      await fetch(`${baseApiUrl}auth/v1/logout`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
